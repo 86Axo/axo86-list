@@ -15,7 +15,8 @@
 <link rel="preload" href="/api/list" as="fetch" crossorigin>
 </head>
 <body>
-<script>if (location.pathname === '/') document.body.classList.add('home') // Home starts lower on phones: known before anything is painted</script>
+<script>for (const k of ['localStorage', 'sessionStorage']) try { window[k].length } catch { Object.defineProperty(window, k, { value: {} }) } // A browser that blocks storage only forgets the choices
+if (location.pathname === '/') document.body.classList.add('home') // Home starts lower on phones: known before anything is painted</script>
 <div class="art" aria-hidden="true">
   <div class="l"><picture><source srcset="/media/gold-s.webp" media="(max-width:1099px),(max-aspect-ratio:13/10)"><source srcset="/media/gold-l.webp" media="(min-height:1150px),(min-resolution:1.5dppx)"><img src="/media/gold.webp" alt="" fetchpriority="high"></picture></div>
   <div class="r"><picture><source srcset="/media/blue-s.webp" media="(max-width:1099px),(max-aspect-ratio:13/10)"><source srcset="/media/blue-l.webp" media="(min-height:1150px),(min-resolution:1.5dppx)"><img src="/media/blue.webp" alt="" fetchpriority="high"></picture></div>

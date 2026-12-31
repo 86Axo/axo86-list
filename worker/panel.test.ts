@@ -212,6 +212,20 @@ test('a copy brings everything back, and a missing one breaks nothing', async ()
   assert.equal((await post('title', form(before.titles[0]!))).status, 409, 'tabs from before are stale');
   assert.equal((await get<{ titles: unknown[] }>(`backup?at=${encodeURIComponent(before.backups[0]!.at)}`)).titles.length, 4);
 });
+test('visitors get the list from memory for a minute, and I always get the newest one', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 120_000 }); // whatever the other tests left there is over
+  const read = async (headers = {}) => { const r = await ask('/api/list', { headers }); return { status: r.status, etag: r.headers.get('etag')!, score: r.status === 200 && (await r.json() as { id: number; score: number }[]).find(x => x.id === 1)!.score }; };
+  const first = await read();
+  assert.equal(first.score, 80);
+  await db.prepare('INSERT INTO notes (title, score) VALUES (1, 91)').run();
+  assert.equal((await read()).score, 80);
+  t.mock.timers.tick(61_000);
+  assert.equal((await read({ 'if-none-match': first.etag })).score, 91);
+  await db.prepare('UPDATE notes SET score = 92').run();
+  assert.equal((await read({ cookie: 'admin=guess' })).score, 91);
+  assert.equal((await read({ cookie: key })).score, 92);
+  assert.equal((await read({ 'if-none-match': (await read()).etag })).status, 304);
+});
 test('pictures: only real ones get in, and only known services are fetched from', async () => {
   const send = (bytes: number[], size = 'c') => { const f = new FormData(); f.append(size, new Blob([new Uint8Array(bytes)])); return ask('/api/admin/picture', { method: 'POST', headers: { cookie: key, origin: HOME }, body: f }); };
   assert.equal((await send([60, 115, 118, 103])).status, 400);

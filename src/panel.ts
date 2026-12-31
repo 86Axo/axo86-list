@@ -72,7 +72,10 @@ export function panelPage(main: HTMLElement, lang: Lang, renew: (titles: Title[]
   };
   const missing = () => { const g = gaps(); return g.odd.length + g.none.length + g.people.length + g.episodes.length + g.rounded.length; };
 
+  /** An answer can come after the reader has gone to another page, which must not be drawn over. */
+  const address = location.href, gone = () => location.href !== address;
   function frame() {
+    if (gone()) return;
     main.innerHTML = html`<div class="top panel"><h1>Panel</h1><button name="out" class="link">Sign out</button></div>
       <div class="sub" role="group" aria-label="Parts of the panel">${Object.entries(TABS).map(([k, name]) => html`<a href="/admin${k && `?tab=${k}`}"${k === tab && html` aria-current="page"`}>${name}${k === 'fill' && html` <span>${missing()}</span>`}</a>`)}</div><div class="body"></div>`.text;
     body = $('.body', main)!;
@@ -81,6 +84,7 @@ export function panelPage(main: HTMLElement, lang: Lang, renew: (titles: Title[]
     ({ '': titlesTab, fill: fillTab, order: orderTab, add: addTab, backups: backupsTab })[tab]();
   }
   const signIn = (home: boolean, note?: string) => {
+    if (gone()) return;
     main.innerHTML = html`<div class="sorry"><h1>Panel</h1><p>Only Axo86 can come in here.${home && ' This is your own computer, so GitHub is not needed.'}</p>${note && html`<p class="bad" role="alert">${note}</p>`}<p><a class="go" href="/api/login">${home ? 'Come in' : 'Sign in with GitHub'}</a></p></div>`.text;
   };
 
@@ -323,7 +327,7 @@ export function panelPage(main: HTMLElement, lang: Lang, renew: (titles: Title[]
     if (first) main.innerHTML = html`<p class="loading">Opening the panel…</p>`.text; else frame();
     try {
       if (first || query.has('error')) await load();
-      if (first && main.isConnected && location.pathname === '/admin') frame();
+      if (first) frame();
     } catch (e) { signIn(e instanceof SignedOut && e.home, e instanceof SignedOut ? ERRORS[query.get('error') ?? ''] : wrong(e)); }
   };
   main.onkeydown = null;

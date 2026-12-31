@@ -66,6 +66,7 @@ pages['/admin'] = () => {
   if (panel) return panel.panelPage(main, lang, renew);
   main.innerHTML = html`<p class="loading">Opening the panel…</p>`.text;
   loadPanel().then(p => { panel = p; if (location.pathname === '/admin') draw(); }, () => {
+    if (location.pathname !== '/admin') return;
     main.innerHTML = html`<div class="sorry"><h1>The panel did not load</h1><p>The connection failed, or the site has just been updated. <button class="go">Load the page again</button></p></div>`.text;
     $('.go', main)!.onclick = () => location.reload();
   });

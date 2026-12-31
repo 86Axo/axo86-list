@@ -9,7 +9,7 @@
 .sorry p .go { margin: 14px 0 0; color: #fff }
 .tick { display: flex; align-items: center; gap: 9px; cursor: pointer }
 input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: var(--ink); cursor: pointer }
-input:is([type=number], [type=search], [name=name]), .sheet-in, dialog select, dialog textarea, .bulk select, .match select { height: 40px; border: 1px solid var(--edge); border-radius: 8px; background: #fffaf6; padding: 0 10px; width: 100% }
+input:is([type=number], [type=search], [name=name]), dialog select, dialog textarea, .bulk select, .match select { height: 40px; border: 1px solid var(--edge); border-radius: 8px; background: #fffaf6; padding: 0 10px; width: 100% }
 .find input[type=search] { height: auto; border: 0; background: none; padding: 0 }
 input:is([type=number], [type=search], [name=name]):focus-visible, dialog :is(select, textarea):focus-visible { outline-offset: -1px }
 input[type=number] { appearance: textfield; text-align: center; font-weight: 700 }

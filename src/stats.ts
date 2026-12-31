@@ -23,7 +23,7 @@ export function statsPage(main: HTMLElement, all: Title[], lang: Lang): Page {
   main.innerHTML = html`<div class="top"><h1>Stats</h1><p>${count(all.length, 'title')}, mean ${round(mean(all.map(t => t.score)))}, ${Math.round(hours(all)).toLocaleString('en')} h. Every bar opens its titles on the list.</p></div>
     <section class="pair">
       <div><h2>My scores</h2><p class="dim">I give ${round(mine)} on average. Everyone else gives the same titles ${round(theirs)}.</p>${columns(scores(all).map(b => ({ ...b, under: b.tier.from ? short(b.tier) : '<30', color: tint(b.tier) })).reverse(), () => true)}</div>
-      <div><h2>Release years</h2><p class="dim">${byYear.filter(b => b.titles === most).map(b => b.name).join(' and ')} ${byYear.filter(b => b.titles === most).length > 1 ? 'lead' : 'leads'} with ${most} titles.</p>${columns(byYear.map(b => ({ ...b, under: Number(b.name) % 5 ? '' : b.name })), b => b.titles === most)}</div>
+      <div><h2>Release years</h2>${byYear.length > 0 && html`<p class="dim">${byYear.filter(b => b.titles === most).map(b => b.name).join(' and ')} ${byYear.filter(b => b.titles === most).length > 1 ? 'lead' : 'leads'} with ${most} titles.</p>`}${columns(byYear.map(b => ({ ...b, under: Number(b.name) % 5 ? '' : b.name })), b => b.titles === most)}</div>
     </section>
     <section class="pair"><div><h2>Genres</h2>${rows(common(all, 'genre', 12))}</div><div><h2>Studios</h2>${rows(common(all, 'studio', 12))}</div></section>
     <section><div class="hd"><h2>Hot takes</h2><span class="dim">where everyone else disagrees with me the most</span></div><div class="pair">

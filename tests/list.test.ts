@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { facts, type Media } from '../shared/anilist.ts';
 import { compare, readCsv } from '../shared/csv.ts';
 import { EVERYTHING, fromAddress, seasons, show, toAddress } from '../shared/list.ts';
 import { finalScore, finalStatus, range, TIERS, tierOf, type Title } from '../shared/rules.ts';
@@ -58,6 +59,11 @@ test('search forgives typing mistakes only when nothing matches', () => {
   assert.deepEqual(find('swordart'), [[2], false]);
   assert.deepEqual(find('tokio goul'), [[3], true]);
   assert.deepEqual(find('87'), [[], false]);
+});
+test('other names are kept only when the search can use them', () => {
+  const media = { title: { romaji: 'Shingeki no Kyojin', english: 'Attack on Titan', native: '進撃の巨人' }, synonyms: ['AoT', '進撃の巨人', 'Атака титанов', 'ATTACK ON TITAN!', 'aot'], startDate: {}, studios: { nodes: [] }, relations: { edges: [] } } as unknown as Media;
+  assert.deepEqual(facts(media).names, ['Shingeki no Kyojin', 'AoT']);
+  assert.deepEqual(facts({ ...media, title: { ...media.title, english: null } }).names, ['Shingeki no Kyojin', 'AoT', 'ATTACK ON TITAN!']);
 });
 test('filters combine and tabs count what the other filters leave', () => {
   const list = [title(1, { genres: ['Drama'], year: 2021 }), title(2, { genres: ['Drama'], status: 'watching' }), title(3, { score: 95, mention: true })];

@@ -17,7 +17,7 @@ npm start
 The site opens at <http://localhost:8787>, with an empty list. To get into the panel at `/admin` on your own computer without GitHub, create a file named `.dev.vars` with the line `LOCAL_ADMIN=1`.
 
 - `npm test` checks the import, scores, filters, search, signing in and every change the panel can make. `npm run check` checks the types.
-- `npm run import -- list.csv` shows what an OglądajAnime export would add to an empty list. With `--save` it saves it and downloads the covers from AniList. Later exports go in through the panel, under "Add and import".
+- `npm run import -- list.csv` fills an empty list from an OglądajAnime export. Without `--save` it only looks the titles up. With it, it saves them and downloads the covers from AniList. Later exports go in through the panel, under "Add and import".
 - A title the import does not recognise goes into `tools/known.json` with its MyAnimeList number.
 - `npm run db` also adds new tables after a change in `migrations/`.
 

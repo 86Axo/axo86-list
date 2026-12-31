@@ -32,6 +32,18 @@ async function page(url: URL, env: Env) {
     .transform(page);
 }
 
+/** The list as visitors get it, kept for a minute: reading it takes 1600 rows of the 5 million the free database gives a day. I get a fresh one each time. */
+let ready: { body: string; etag: string; until: number } | undefined;
+async function list(request: Request, env: Env) {
+  if (await signedIn(request, env) || !ready || ready.until < Date.now()) {
+    const body = JSON.stringify(await readList(env.DB)), hash = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(body)))].map(b => b.toString(16).padStart(2, '0')).join('');
+    ready = { body, etag: `W/"${hash}"`, until: Date.now() + 60_000 };
+  }
+  // A returning visitor gets the list again only when it has changed
+  const { body, etag } = ready, headers = { 'cache-control': 'no-cache', 'content-type': 'application/json', etag };
+  return request.headers.get('if-none-match') === etag ? new Response(null, { status: 304, headers }) : new Response(body, { headers });
+}
+
 /** A picture added in the panel. Its name never points to anything else, so it can be kept forever. */
 async function picture(path: string, env: Env) {
   const [, size, name] = /^\/pic\/([a-z])\/(p-[a-z0-9-]+)\.webp$/.exec(path) ?? [];
@@ -51,10 +63,7 @@ export default {
       if (pathname.startsWith('/api/admin/')) return await signedIn(request, env) ? await panel(request, url, env) : Response.json({ error: 'You are signed out', home: atHome(url, env) }, { status: 401, headers: { 'cache-control': 'no-store' } });
       if (pathname !== '/api/list') return Response.json({ error: 'Not found' }, { status: 404 });
       if (request.method !== 'GET') return Response.json({ error: 'Read only' }, { status: 405, headers: { allow: 'GET' } });
-      // A returning visitor gets the list again only when it has changed
-      const list = JSON.stringify(await readList(env.DB)), etag = `W/"${[...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(list)))].map(b => b.toString(16).padStart(2, '0')).join('')}"`;
-      const headers = { 'cache-control': 'no-cache', 'content-type': 'application/json', etag };
-      return request.headers.get('if-none-match') === etag ? new Response(null, { status: 304, headers }) : new Response(list, { headers });
+      return await list(request, env);
     } catch (e) {
       failed(`${request.method} ${pathname} failed`, e);
       return Response.json({ error: 'The list is not available right now' }, { status: 503 });
