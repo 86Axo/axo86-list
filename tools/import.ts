@@ -29,7 +29,7 @@ interface Note {
   bestEpisode: number | null; bestEpisodeTitle: string | null; bestEpisodeScore: number | null;
 }
 
-/** A title added by hand on the old site. */
+/** A title added by hand, from an earlier version of the list. */
 interface Manual { title: string; malId: number; status: string; watched: number; total: number; type: string }
 const OLD: Record<string, Status> = { Watching: 'watching', Completed: 'done', 'On hold': 'paused', Dropped: 'dropped', 'Plan to Watch': 'planned' };
 
