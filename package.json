@@ -9,6 +9,7 @@
     "test": "node --test \"tests/*.test.ts\" \"worker/*.test.ts\"",
     "types": "wrangler types --strict-vars=false",
     "db": "wrangler d1 migrations apply axo86-list --local",
+    "deploy": "npm run build && wrangler pages deploy --cwd pages --branch main --commit-dirty=true && wrangler deploy",
     "import": "node tools/import.ts",
     "check": "tsc && tsc -p tsconfig.worker.json"
   },

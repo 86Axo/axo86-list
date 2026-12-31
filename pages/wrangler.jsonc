@@ -1,0 +1,8 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Only gives the site its pages.dev address. Pages cannot run nightly jobs, so the Worker stays behind it and does all the work
+  "name": "axo86-list",
+  "pages_build_output_dir": "../dist",
+  "compatibility_date": "2026-12-17",
+  "services": [{ "binding": "SITE", "service": "axo86-list" }]
+}
