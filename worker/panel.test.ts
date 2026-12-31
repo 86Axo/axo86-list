@@ -43,7 +43,7 @@ beforeEach(async () => {
 test('without signing in there is no panel, and the shortcut for my computer does not work online', async () => {
   assert.equal((await ask('/api/admin/')).status, 401);
   assert.equal((await ask('/api/admin/title', { method: 'POST', body: '{}', headers: { origin: HOME, cookie: 'admin=guess' } })).status, 401);
-  const online = await ask('/api/login', {}, LIVE, { ...env, LOCAL_ADMIN: '1' });
+  const online = await ask('/api/login', {}, LIVE, { ...env, GITHUB_CLIENT_ID: '', LOCAL_ADMIN: '1' });
   assert.equal(online.headers.get('location'), '/admin?error=setup');
   assert.equal(cookieOf(online), '');
   assert.equal((await get()).titles.length, 4);

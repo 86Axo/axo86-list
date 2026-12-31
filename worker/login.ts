@@ -38,8 +38,11 @@ export async function callback(request: Request, url: URL, env: Env) {
   const [state, verifier] = cookie(request, 'login')?.split('.') ?? [], code = url.searchParams.get('code'), clear = bake(url, 'login', '', 0);
   if (!state || !code || url.searchParams.get('state') !== state) return send('/admin?error=github', clear);
   const json = { accept: 'application/json', 'content-type': 'application/json', 'user-agent': 'anime-list' };
-  const key = await fetch('https://github.com/login/oauth/access_token', { method: 'POST', headers: json, body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, code_verifier: verifier, redirect_uri: `${url.origin}/api/callback` }) }).then(r => r.json<{ access_token?: string }>());
-  if (!key.access_token) return send('/admin?error=github', clear);
+  const key = await fetch('https://github.com/login/oauth/access_token', { method: 'POST', headers: json, body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, code_verifier: verifier, redirect_uri: `${url.origin}/api/callback` }) }).then(r => r.json<{ access_token?: string; error?: string }>());
+  if (!key.access_token) {
+    console.error(JSON.stringify({ message: 'GitHub did not accept the sign-in', error: key.error }));
+    return send('/admin?error=github', clear);
+  }
   const user = await fetch('https://api.github.com/user', { headers: { ...json, authorization: `Bearer ${key.access_token}` } }).then(r => r.json<{ id?: number }>());
   return env.ADMIN_GITHUB_ID && String(user.id) === env.ADMIN_GITHUB_ID ? enter(url, env) : send('/admin?error=account', clear);
 }
