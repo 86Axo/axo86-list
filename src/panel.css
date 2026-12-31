@@ -1,0 +1,194 @@
+/* The panel: the site's own look, with more to press */
+.link { color: var(--blue); font-weight: 700 }
+.quiet { min-height: 40px; padding: 0 15px; border: 1px solid var(--edge); border-radius: 8px; background: var(--field); font-weight: 700 }
+.quiet:disabled { opacity: .45; cursor: default }
+.bad { color: #9c2300; font-weight: 700 }
+.bad a { text-decoration: underline }
+.bad:empty { display: none }
+.sorry .bad { margin-top: 12px }
+.sorry p .go { margin: 14px 0 0; color: #fff }
+.tick { display: flex; align-items: center; gap: 9px; cursor: pointer }
+input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: var(--ink); cursor: pointer }
+input:is([type=number], [type=search], [name=name]), .sheet-in, dialog select, dialog textarea, .bulk select, .match select { height: 40px; border: 1px solid var(--edge); border-radius: 8px; background: #fffaf6; padding: 0 10px; width: 100% }
+.find input[type=search] { height: auto; border: 0; background: none; padding: 0 }
+input:is([type=number], [type=search], [name=name]):focus-visible, dialog :is(select, textarea):focus-visible { outline-offset: -1px }
+input[type=number] { appearance: textfield; text-align: center; font-weight: 700 }
+input::-webkit-inner-spin-button { display: none }
+input::placeholder { color: var(--dim); font-weight: 400; opacity: .8 }
+.kept { border-color: currentColor !important }
+
+.top.panel { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px }
+.sub { display: flex; gap: 4px; margin: 0 var(--pad); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none }
+.sub a { flex: none; padding: 11px 13px; font-weight: 700; color: var(--dim); border-bottom: 3px solid #0000 }
+.sub a:first-child { margin-left: -13px }
+.sub a[aria-current] { color: var(--ink); border-color: var(--fire) }
+.sub span, .picks span, .body h2 > span { font-weight: 400; color: var(--dim) }
+.panel ~ .body { padding: 18px var(--pad) 70px }
+.panel ~ .body h2 { font-size: 21px; margin: 34px 0 4px }
+.panel ~ .body :is(h2:first-child) { margin-top: 6px }
+.panel ~ .body h3 { font-size: 17px; margin: 24px 0 8px }
+.panel ~ .body .note { padding: 6px 0 14px; font-size: 15px; color: var(--dim) }
+.panel ~ .body .opts { padding: 0; justify-content: space-between }
+.act { display: flex; align-items: center; gap: 16px; margin-top: 14px }
+
+.lines, .plain-list, .faces, .rows { list-style: none; padding: 0 }
+.lines { margin: 6px -8px 0 }
+.lines li { display: flex; align-items: center; gap: 16px; padding: 5px 8px; border-radius: 8px }
+.lines .open { flex: 1; display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 16px; align-items: center }
+.lines .cv { width: 42px; flex: none }
+.lines .n { flex: 1 }
+.lines b, .plain-list b { display: block; font-size: 15.5px; line-height: 1.3 }
+.lines small, .plain-list small { display: block; font-size: 13px; color: var(--dim) }
+.lines .p { flex: 0 0 170px; font-size: 13px; color: var(--dim) }
+.lines .p small { display: inline }
+.lines .sc, .lines .no-sc { flex: 0 0 58px; text-align: right }
+.lines .sc { font-size: 22px }
+.lines input[type=number], .faces input { flex: 0 0 66px; width: 66px }
+.moments .open { grid-template-columns: 92px minmax(0, 1fr) }
+.moments .cv { width: 92px }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px }
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 24px 18px; margin-top: 14px }
+.faces li { display: flex; flex-direction: column }
+.faces b { font-size: 14px; line-height: 1.3; margin-top: 9px }
+.faces small { font-size: 13px; line-height: 1.3; color: var(--dim); margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.faces input { margin-top: auto }
+.bulk { position: sticky; bottom: 16px; z-index: 5; display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #fff; box-shadow: 0 16px 34px -14px #1a2135 }
+.bulk b { margin-right: auto }
+.bulk select { color: var(--ink); min-width: 130px }
+
+.picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px }
+.picks button { min-width: 54px; min-height: 38px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--edge); background: var(--field); font-weight: 800; color: var(--c); text-align: center }
+.picks [aria-pressed=true], .picks [aria-pressed=true] span { background: var(--ink); color: #fff }
+.order { counter-reset: n }
+.order li { counter-increment: n; max-width: 620px }
+.order li::after { content: counter(n); font-weight: 800; color: var(--dim); min-width: 24px; text-align: right }
+.grip { flex: none; width: 36px; height: 44px; display: grid; place-items: center; color: var(--dim); cursor: grab; touch-action: none }
+.grip svg { width: 20px; stroke-width: 2.6 }
+.held { position: relative; z-index: 2; background: #fff6ec; box-shadow: 0 14px 30px -12px #5a3550 }
+.held .grip { cursor: grabbing }
+
+.duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px 48px }
+.ask-for { display: flex; gap: 10px; margin: 16px 0 10px }
+.ask-for .go { min-height: 40px }
+.own { display: block; margin-top: 16px }
+.own > span, .hand label > span, .how label > span, .how div > span:first-child, .mine-in > span { display: block; font-size: 13px; color: var(--dim); margin-bottom: 5px }
+input[type=file] { width: 100%; padding: 10px; border: 1px dashed var(--edge); border-radius: 8px; background: var(--field) }
+input::file-selector-button { font: inherit; font-weight: 700; border: 0; border-radius: 6px; background: var(--ink); color: #fff; padding: 7px 13px; margin-right: 12px; cursor: pointer }
+.diff { margin-top: 26px; border-top: 1px solid var(--line) }
+.diff:empty { display: none }
+.match { flex: 0 1 320px }
+.unsure { border-color: #9c2300 !important; color: #9c2300; font-weight: 700 }
+.warn { margin-top: 20px; font-weight: 700 }
+.plain-list li { padding: 8px 0; border-top: 1px solid var(--line) }
+.plain-list li:first-child { border: 0 }
+.copies { max-width: 620px; margin-top: 14px }
+.copies li { display: flex; align-items: center; gap: 22px }
+.copies span { flex: 1 }
+
+/* Sheets and questions */
+dialog { border: 0; padding: 0; color: var(--ink); background: var(--paper) }
+dialog::backdrop { background: #1a213580 }
+.sheet:is(dialog) { position: fixed; padding: 0; width: min(660px, 100%); height: 100dvh; max-height: none; max-width: none; margin: 0 0 0 auto; min-height: 0; flex-direction: column; box-shadow: -20px 0 60px -20px #1a2135; animation: slide .32s var(--ease) }
+.sheet[open]:is(dialog) { display: flex }
+@keyframes slide { from { transform: translateX(60px); opacity: 0 } }
+.sheet.pick { width: min(600px, 100%) }
+.head { display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--line) }
+.head .cv { width: 42px; flex: none }
+.head > :nth-last-child(2) { flex: 1 }
+.head h2 { font-size: 20px }
+.x { flex: none; width: 40px; height: 40px; border-radius: 8px; text-align: center; font-size: 24px; line-height: 1; color: var(--dim) }
+.in { flex: 1; overflow-y: auto; padding: 22px 24px 40px; overscroll-behavior: contain }
+.in h3 { font-size: 17px; margin: 30px 0 8px }
+.foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 14px 24px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
+.foot .bad { flex: 1; font-size: 14px }
+.foot .quiet { min-height: 46px }
+.marks { display: grid; grid-template-columns: 128px 1fr; gap: 6px 20px; align-items: center }
+.marks > p { align-self: end; padding-bottom: 6px }
+.marks output { display: block; font-size: 22px; font-weight: 800; line-height: 1.2 }
+.mine-in { grid-row: 1/4; align-self: start }
+.mine-in input { height: 92px; font-size: 50px; font-weight: 800; letter-spacing: -.03em; padding: 0 }
+.how { display: grid; grid-template-columns: 190px 1fr; gap: 10px 24px; margin-top: 24px }
+.how p { grid-column: 1/-1; font-size: 14px }
+.how p button { color: var(--blue); font-weight: 700 }
+.steps { display: flex; align-items: center; gap: 8px }
+.steps input { width: 74px }
+.steps button { width: 40px; height: 40px; border: 1px solid var(--edge); border-radius: 8px; background: var(--field); font-size: 20px; font-weight: 700; text-align: center }
+.rows { margin: 0 0 10px -8px }
+.rows li { display: flex; align-items: center; gap: 12px; padding: 5px 0; border-radius: 8px }
+.rows .cv { width: 46px }
+.rows .wide { width: 112px }
+.rows [name=picture] { flex: none; border-radius: 6px }
+.who { flex: 1 }
+.who small { font-size: 13px }
+.rows [name=points] { flex: 0 0 62px; width: 62px }
+.rev h3 { margin-bottom: 8px }
+.rev textarea { height: auto; padding: 10px 12px; resize: vertical; font: inherit; color: inherit; line-height: 1.5 }
+.danger { margin-top: 34px; color: #9c2300; font-weight: 700; min-height: 40px }
+.busy { cursor: progress }
+.busy .in, .busy .foot button { opacity: .55; pointer-events: none }
+.cast { --s: 98px; padding: 0; margin: 16px 0 26px }
+.cast b { display: block; font-size: 13.5px; line-height: 1.3; margin-top: 8px }
+.cast :disabled, .shown :disabled { opacity: .4; cursor: default }
+.shown button { width: 100%; display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 6px 8px; margin: 0 -8px; border-radius: 8px }
+.shown small { display: block; font-size: 13px; color: var(--dim) }
+.in details { font-size: 15px; margin-top: 18px }
+.in summary { font-weight: 700; padding: 8px 0 }
+.hand { display: grid; gap: 14px; padding: 8px 0; justify-items: start }
+.hand label { width: 100%; margin: 0 }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; margin-bottom: 20px }
+.wide-shots { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) }
+.shots small { color: var(--dim) }
+.ask { width: min(440px, calc(100% - 32px)); margin: auto; padding: 26px; border-radius: 14px; box-shadow: 0 30px 80px -20px #1a2135 }
+.ask p { font-size: 17px; font-weight: 700; line-height: 1.4; margin-bottom: 20px }
+.ask div { display: flex; flex-wrap: wrap; gap: 10px }
+.ask button { min-height: 44px }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 26px; translate: -50% 20px; display: flex; align-items: center; gap: 20px; width: max-content; max-width: calc(100vw - 32px); padding: 13px 20px; border-radius: 10px; background: var(--ink); color: #fff; box-shadow: 0 18px 40px -14px #1a2135; opacity: 0; visibility: hidden; transition: opacity .2s, translate .25s var(--ease), visibility .2s }
+.toast.on { opacity: 1; visibility: visible; translate: -50% 0 }
+.toast button { color: #ffb185; font-weight: 700; padding: 4px 0 }
+body:has(.bulk:not([hidden])) .toast { margin-bottom: 70px }
+@media (hover: hover) {
+  .lines li:has(.open):hover, .shown button:enabled:hover { background: var(--wash) }
+  .quiet:enabled:hover, .steps button:hover, .picks button:hover { border-color: var(--ink) }
+  .x:hover { background: var(--wash); color: var(--ink) }
+  .link:hover, .how p button:hover, .danger:hover { text-decoration: underline }
+  .cast button:enabled:hover .cv, .shots button:hover .cv, .rows [name=picture]:hover .cv { outline: 3px solid var(--blue); outline-offset: 2px }
+}
+@media (max-width: 1099px), (max-aspect-ratio: 13/10) {
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)) }
+  .bulk { bottom: calc(74px + env(safe-area-inset-bottom, 0px)) }
+}
+@media (max-width: 700px) {
+  .panel ~ .body .tabs { margin: 0 -16px }
+  .top.panel { padding: 14px 16px 6px }
+  .lines li { gap: 4px 12px; padding: 8px }
+  .lines li:has(.p, .match) { flex-wrap: wrap }
+  .lines .open { gap: 12px }
+  .lines li:has(.p) .open { flex: 1 1 calc(100% - 76px) }
+  .lines li:has([name=pick]) .open.open { flex-basis: calc(100% - 110px) }
+  .lines .p { order: 2; flex: 1; margin-left: 54px }
+  .lines [name=plus] { order: 3 }
+  .lines .sc, .lines .no-sc { flex: 0 0 auto; min-width: 40px }
+  .cols2, .duo { grid-template-columns: minmax(0, 1fr) }
+  .faces { grid-template-columns: repeat(3, 1fr); gap: 20px 12px }
+  .match { flex: 1 1 100% }
+  .bulk { flex-wrap: wrap }
+  body:has(.bulk:not([hidden])) .toast { margin-bottom: 132px }
+  .picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 12px; padding: 0 16px }
+  .picks button { flex: none; min-height: 44px }
+  .head h2 { font-size: 17px }
+  input:is([type=number], [type=search], [name=name]), dialog select, dialog textarea, .bulk select, .match select { font-size: 16px }
+  .in { padding: 18px 16px 30px }
+  .head { padding: 12px 16px }
+  .foot { padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); flex-wrap: wrap }
+  .foot .bad { flex-basis: 100% }
+  .foot .go { flex: 1; justify-content: center }
+  .marks { grid-template-columns: 104px 1fr; gap: 4px 16px }
+  .mine-in input { height: 84px; font-size: 44px }
+  .how { grid-template-columns: minmax(0, 1fr) }
+  .rows li { gap: 9px }
+  .rows .wide { width: 84px }
+  .grip { width: 30px }
+  .copies li { flex-wrap: wrap; gap: 4px 22px }
+  .copies span { flex-basis: 100% }
+  .copies .link { min-height: 40px; align-content: center }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Axo86’s anime list</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Everything Axo86 has watched, scored from 1 to 100.">
+<meta name="theme-color" content="#fbe8d6">
+<link rel="icon" sizes="32x32" href="/media/icon-32.png">
+<link rel="icon" sizes="192x192" href="/media/icon-192.png">
+<link rel="apple-touch-icon" href="/media/icon-180.png">
+<link rel="preload" href="/fonts/seed-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/seed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/seed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/api/list" as="fetch" crossorigin>
+</head>
+<body>
+<script>if (location.pathname === '/') document.body.classList.add('home') // Home starts lower on phones: known before anything is painted</script>
+<div class="art" aria-hidden="true">
+  <div class="l"><picture><source srcset="/media/gold-s.webp" media="(max-width:1099px),(max-aspect-ratio:13/10)"><source srcset="/media/gold-l.webp" media="(min-height:1150px),(min-resolution:1.5dppx)"><img src="/media/gold.webp" alt="" fetchpriority="high"></picture></div>
+  <div class="r"><picture><source srcset="/media/blue-s.webp" media="(max-width:1099px),(max-aspect-ratio:13/10)"><source srcset="/media/blue-l.webp" media="(min-height:1150px),(min-resolution:1.5dppx)"><img src="/media/blue.webp" alt="" fetchpriority="high"></picture></div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="sheet">
+  <header>
+    <a class="logo" href="/">Axo86</a>
+    <nav aria-label="Main">
+      <a href="/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-4.500H8V17H3z"/></svg>Home</a>
+      <a href="/list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg>List</a>
+      <a href="/characters"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.500"/><path d="M3.500 17c.6-3.600 3-5 6.500-5s5.900 1.400 6.500 5"/></svg>Characters</a>
+      <a href="/episodes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM8.500 7.500v5l4-2.500z"/></svg>Episodes</a>
+      <a href="/stats"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v14h14M6.500 14v-4M10.500 14V6M14.500 14V9"/></svg>Stats</a>
+    </nav>
+    <label class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Search the list" aria-label="Search the list" autocomplete="off" spellcheck="false"></label>
+    <div class="lang" role="group" aria-label="Language of titles"><button data-lang="en">EN</button><button data-lang="jp">JP</button></div>
+  </header>
+  <main tabindex="-1"></main>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

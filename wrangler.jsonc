@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "axo86-list",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "dist", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/*", "!/img/*", "!/media/*", "!/assets/*", "!/fonts/*"] },
+  // `preview_database_id` names the database on this computer, so tests here never touch the real one
+  "d1_databases": [{ "binding": "DB", "database_name": "axo86-list", "database_id": "a527f499-c791-484e-8d9f-c0a9903db4e2", "preview_database_id": "local", "migrations_dir": "migrations" }],
+  // Signing in to the panel. The client id comes from the GitHub OAuth app, the secret goes in with `wrangler secret put GITHUB_CLIENT_SECRET`
+  "vars": { "GITHUB_CLIENT_ID": "", "ADMIN_GITHUB_ID": "177529564" },
+  "triggers": { "crons": ["17 4 * * *"] },
+  "observability": { "enabled": true, "logs": { "enabled": true }, "traces": { "enabled": true } }
+}
